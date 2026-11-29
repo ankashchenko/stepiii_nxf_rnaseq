@@ -1,5 +1,4 @@
 #!/usr/bin/env nextflow
-#!/usr/bin/env nextflow
 
 include { refindex} from './processes/refindex.nf'
 include { qcontrol } from './processes/qcontrol.nf'
@@ -26,8 +25,4 @@ workflow {
     .mix(flagstat.out.map { it -> it[1] })
     .mix(bcfstats.out.map { it -> it[1] })
     .collect())
-  
-  
-  // report()
-
 }
