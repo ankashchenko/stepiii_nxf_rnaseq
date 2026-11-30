@@ -46,14 +46,8 @@ workflow rna_seq {
 
   featurecounts(featurecounts_input)
 
-  // MultiQC
-//   kallisto_json = kallisto.out.json.map { file ->
-//     tuple(file.baseName.replace('.json', ''), file)
-//   }
-
   report_input = qcontrol.out.json
     .mix(align.out.log)
-    //.mix(kallisto_json.map { sid, file -> file })
     .mix(featurecounts.out.summary)
     .collect()
 
