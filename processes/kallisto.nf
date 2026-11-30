@@ -11,6 +11,8 @@ process kallisto {
     output:
     path("${sid}/abundance.tsv"), emit: results
     path("${sid}/run_info.json"), emit: json
+    path("${sid}.kallisto.log"), emit: log
+    
 
     script:
     """
@@ -18,7 +20,7 @@ process kallisto {
         ${reads1} ${reads2} \
         -i ${kallisto_index} \
         -o ${sid} \
-        -t ${task.cpus}
+        -t ${task.cpus} > ${sid}.kallisto.log 2>&1
     """
 
 }
