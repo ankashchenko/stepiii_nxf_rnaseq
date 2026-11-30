@@ -10,7 +10,7 @@ process kallisto {
 
     output:
     path("${sid}/abundance.tsv"), emit: results
-    path("kallisto_report/${sid}/run_info.json"), emit: json
+    path("${sid}/run_info.json"), emit: json
 
     script:
     """
@@ -19,9 +19,6 @@ process kallisto {
         -i ${kallisto_index} \
         -o ${sid} \
         -t ${task.cpus}
-    
-    mkdir -p kallisto_report/${sid}
-    cp ${sid}/run_info.json kallisto_report/${sid}/run_info.json
     """
 
 }

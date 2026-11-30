@@ -3,7 +3,7 @@ process report {
     publishDir 'results/report', mode: 'copy'
 
     input:
-    path files
+    path files, stageAs: '??/*'
 
     output:
     path("multiqc_report.html"), emit: multiqc_html
