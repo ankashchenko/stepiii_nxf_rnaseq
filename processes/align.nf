@@ -1,23 +1,29 @@
 process align {
-    conda 'bioconda::bwa=0.7.17 bioconda::samtools'
-    container 'glebusasha/bwa_samtools'
-    publishDir 'results/align'
+    conda 'bioconda::star bioconda::samtools'
+    publishDir 'results/align', mode: 'copy'
     tag "$sid"
+    cpus 2
+
 
     input:
-    path reference
-    tuple val(sid), path(reads1), path(reads2)
-    path bwaindex
+    tuple path(reference), val(sid), path(reads1), path(reads2)
 
     output:
-    tuple val(sid), path("${sid}.bam")
+    tuple val(sid), path("${sid}.bam"), emit: bam
+    path("${sid}_Log.final.out"), emit: log
 
     script:
     """
-    bwa mem \
-        ${reference} ${reads1} ${reads2} | \
-        samtools view -bh | \
-        samtools sort -o ${sid}.bam
+    STAR --genomeDir ${reference} \
+        --runThreadN ${task.cpus} \
+        --readFilesIn ${reads1} ${reads2} \
+        --outFileNamePrefix ${sid}_ \
+        --outSAMtype BAM SortedByCoordinate \
+        --outSAMunmapped Within \
+        --outSAMattributes Standard
+        
+        mv ${sid}_Aligned.sortedByCoord.out.bam ${sid}.bam
+        samtools index ${sid}.bam
     """
 
 }

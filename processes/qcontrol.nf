@@ -1,6 +1,5 @@
 process qcontrol {
     conda 'bioconda::fastp'
-    container 'nanozoo/fastp:0.23.1--9f2e255'
     publishDir 'results/qcontrol'
     tag "$sid"
     memory '2 GB'
@@ -9,7 +8,7 @@ process qcontrol {
     tuple val(sid), path(reads)
     
     output:
-    tuple val(sid), path("${sid}_R1.fq"), path("${sid}_R2.fq")
+    tuple val(sid), path("${sid}_R1.fq"), path("${sid}_R2.fq"), emit: reads
     path("*.json"), emit: json
     
     script:
