@@ -15,9 +15,9 @@ process qcontrol {
     """
     fastp \
         --in1 ${reads[0]} \
-        --in2 ${reads[1]}\
-        --out1 "${sid}_1.fq" \
-        --out2 "${sid}_2.fq" \
+        --in2 ${reads[1]} \
+        --out1 "${sid}_R1.fq" \
+        --out2 "${sid}_R2.fq" \
         --html ${sid}.fastp_stats.html \
         --json ${sid}.fastp_stats.json  
     """
