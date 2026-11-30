@@ -8,7 +8,7 @@ process qcontrol {
     tuple val(sid), path(reads)
     
     output:
-    tuple val(sid), path("${sid}_R1.fq"), path("${sid}_R2.fq"), emit: reads
+    tuple val(sid), path("${sid}_1.fq"), path("${sid}_2.fq"), emit: reads
     path("*.json"), emit: json
     
     script:
@@ -16,8 +16,8 @@ process qcontrol {
     fastp \
         --in1 ${reads[0]} \
         --in2 ${reads[1]} \
-        --out1 "${sid}_R1.fq" \
-        --out2 "${sid}_R2.fq" \
+        --out1 "${sid}_1.fq" \
+        --out2 "${sid}_2.fq" \
         --html ${sid}.fastp_stats.html \
         --json ${sid}.fastp_stats.json  
     """
