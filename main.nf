@@ -47,6 +47,7 @@ workflow rna_seq {
   featurecounts(featurecounts_input)
 
   report_input = qcontrol.out.json
+    .mix(kallisto.out.json)
     .mix(align.out.log)
     .mix(featurecounts.out.summary)
     .collect()
