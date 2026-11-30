@@ -23,7 +23,7 @@ The pipeline performs the following steps:
 Place the input files in the `data/` directory:
 
 - Paired-end FASTQ files named `*_R1.fastq.gz` and `*_R2.fastq.gz`
-- Reference genome in FASTA format (`.fa`)
+- Reference genome in FASTA format (`reference.fa`)
 
 Expected directory structure:
 
@@ -32,7 +32,7 @@ nextflow-course-assignment/
 ├── data/
 │   ├── sample1_R1.fastq.gz
 │   ├── sample1_R2.fastq.gz
-│   └── MT.fna
+│   └── reference.fa
 ├── processes/
 ├── main.nf
 └── nextflow.config
