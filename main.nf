@@ -64,7 +64,7 @@ workflow {
     reference = channel.value(file(params.reference))
     annotation = channel.value(file((params.annotation)))
     transcriptome = channel.value(file(params.transcriptome))
-    reads.view { sid, files -> "READS: ${sid} -> ${files}" }
+  //  reads.view { sid, files -> "READS: ${sid} -> ${files}" }
 
     rna_seq(reads, reference, annotation, transcriptome)
 
