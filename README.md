@@ -38,16 +38,17 @@ nextflow-course-assignment/
 └── nextflow.config
 ```
 
-## Running the pipeline
+## Optiona to run the pipeline
 
-Clone the repository:
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/ankashchenko/stepiii_nxf_rnaseq.git
 cd stepiii_nxf_rnaseq
+nextflow run main.nf -profile conda
 ```
 
-Pull the latest pipeline revision:
+2. Pull the latest pipeline revision:
 
 ```bash
 nextflow pull ankashchenko/stepiii_nxf_rnaseq
